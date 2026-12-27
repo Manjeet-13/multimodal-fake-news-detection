@@ -1,0 +1,33 @@
+# Private data and generated files
+data/
+*.csv
+*.tsv
+*.npy
+*.npz
+*.zip
+*.tar*
+*.pt
+*.pth
+*.bin
+*.safetensors
+qwen_vl_lora/
+ckpt/
+checkpoint-*/
+baseline_confusion_matrix.png
+vlm_confusion_matrix.png
+__huggingface_repos__.json
+
+# Local development
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.cache/
+.venv/
+venv/
+.env*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.pem
+kaggle.json

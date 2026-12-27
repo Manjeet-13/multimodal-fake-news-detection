@@ -1,0 +1,49 @@
+{
+  "split_sizes": {
+    "train": 7810,
+    "val": 961,
+    "test": 994
+  },
+  "labels": [
+    "fake",
+    "real"
+  ],
+  "confusion_matrices": {
+    "CLIP + RoBERTa": [
+      [
+        362,
+        91
+      ],
+      [
+        63,
+        478
+      ]
+    ],
+    "Qwen zero-shot": [
+      [
+        260,
+        193
+      ],
+      [
+        121,
+        420
+      ]
+    ],
+    "Qwen + QLoRA": [
+      [
+        384,
+        69
+      ],
+      [
+        46,
+        495
+      ]
+    ]
+  },
+  "paired_correctness": {
+    "both_correct": 791,
+    "only_baseline": 49,
+    "only_qlora": 88,
+    "both_wrong": 66
+  }
+}
