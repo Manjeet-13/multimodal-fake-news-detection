@@ -1,6 +1,6 @@
 # Multimodal fake news detection with Qwen2.5-VL
 
-**Does a large vision-language model outperform a small classifier trained on image and text features?** On our Fakeddit subset, zero-shot Qwen trailed the baseline by 16.10 percentage points. After one epoch of QLoRA fine-tuning, it led by **3.92 points**, correctly classifying 39 more posts out of 994.
+**Does a large vision-language model outperform a small classifier trained on image and text features?** On the Fakeddit subset I used, zero-shot Qwen trailed the baseline by 16.10 percentage points. After one epoch of QLoRA fine-tuning, it led by **3.92 points**, correctly classifying 39 more posts out of 994.
 
 [Training notebook](qwen_qlora.ipynb) · [Baseline pipeline](src/train_baseline.py) · [Gradio app](app.py) · [Evaluation code](src/analytics.py)
 
@@ -46,7 +46,7 @@ python -m src.extract_features
 python -m src.train_baseline
 ```
 
-The preparation script downloads images from the URLs in the source tables. It samples with seed 42 and keeps successful downloads. Our run retained **7,810 train**, **961 validation** and **994 test** pairs. Image availability changes over time, so future runs may yield different splits and scores. Keep the same processed splits for every model in a comparison.
+The preparation script downloads images from the URLs in the source tables. It samples with seed 42 and keeps successful downloads. My run retained **7,810 train**, **961 validation** and **994 test** pairs. Image availability changes over time, so future runs may yield different splits and scores. Keep the same processed splits for every model in a comparison.
 
 ### 2. Fine-tune Qwen on a GPU
 
@@ -69,6 +69,6 @@ The app predicts dataset labels from a title and an image. It cannot verify a cl
 
 Raw posts, per-example predictions, model weights and local environments are excluded. Follow the original dataset and model terms when obtaining or sharing those resources.
 
-**Project team** · Manjeet Kaur and Mahak, Bennett University
+**Author** · Manjeet Kaur, Bennett University
 
 **Resources** · [Fakeddit paper](https://aclanthology.org/2020.lrec-1.755/) · [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct) · [CLIP ViT-B/16](https://huggingface.co/openai/clip-vit-base-patch16) · [RoBERTa](https://huggingface.co/FacebookAI/roberta-base)
